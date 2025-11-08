@@ -1,0 +1,188 @@
+---
+layout: base.njk
+---
+
+<article class="event-detail">
+  <header class="event-header">
+    <h1>{{ title }}</h1>
+    
+    {% if date %}
+      <time datetime="{{ date | date('yyyy-MM-dd') }}" class="event-date">
+        {{ date | date('EEEE, dd MMMM yyyy \'at\' HH:mm') }}
+      </time>
+    {% endif %}
+    
+    {% if image %}
+      <img src="{{ image }}" alt="{{ title }}" class="event-image">
+    {% endif %}
+  </header>
+  
+  {% if address %}
+    <section class="event-location">
+      <h2>Location</h2>
+      <address class="event-address">
+        {% if address.street and address.number %}
+          <div class="address-line">{{ address.street }} {{ address.number }}</div>
+        {% endif %}
+        {% if address.zip and address.city %}
+          <div class="address-line">{{ address.zip }} {{ address.city }}</div>
+        {% endif %}
+        {% if address.country %}
+          <div class="address-line">{{ address.country }}</div>
+        {% endif %}
+        
+        {% if address.longitude and address.latitude %}
+          <div class="coordinates">
+            <small>Coordinates: {{ address.latitude }}, {{ address.longitude }}</small>
+          </div>
+        {% endif %}
+      </address>
+    </section>
+  {% endif %}
+  
+  <section class="event-content">
+    {{ content | safe }}
+  </section>
+  
+  {% if link %}
+    <section class="event-link">
+      <a href="{{ link }}" target="_blank" rel="noopener" class="external-link">
+        Visit External Link →
+      </a>
+    </section>
+  {% endif %}
+  
+  <nav class="event-navigation">
+    <a href="/events/" class="back-link">← Back to All Events</a>
+  </nav>
+</article>
+
+<style>
+  .event-detail {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .event-header {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .event-header h1 {
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  .event-date {
+    display: block;
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+  }
+  
+  .event-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  .event-location {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+  }
+  
+  .event-location h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  .event-address {
+    font-style: normal;
+    line-height: 1.6;
+  }
+  
+  .address-line {
+    margin-bottom: 0.25rem;
+  }
+  
+  .coordinates {
+    margin-top: 0.5rem;
+    color: #666;
+  }
+  
+  .event-content {
+    line-height: 1.8;
+    margin: 2rem 0;
+  }
+  
+  .event-content h2,
+  .event-content h3,
+  .event-content h4 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+  
+  .event-content p {
+    margin-bottom: 1rem;
+  }
+  
+  .event-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 1rem 0;
+  }
+  
+  .event-link {
+    text-align: center;
+    margin: 2rem 0;
+  }
+  
+  .external-link {
+    display: inline-block;
+    background: #007acc;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  
+  .external-link:hover {
+    background: #005fa3;
+  }
+  
+  .event-navigation {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #ddd;
+  }
+  
+  .back-link {
+    color: #007acc;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  .back-link:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .event-detail {
+      padding: 1rem;
+    }
+    
+    .event-location {
+      padding: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: "Welcome"
+---
+
+<section class="hero">
+  <h1>{{ homepage.headline }}</h1>
+  <p>{{ homepage.subtext }}</p>
+
+  {% if homepage.banner %}
+  <img src="{{ homepage.banner }}" alt="Banner" style="max-width: 100%" />
+  {% endif %}
+</section>
+
+<h2>Upcoming Events</h2>
+<ul>
+  {% for event in collections.events %}
+  <li>
+    <strong>{{ event.data.title }}</strong> –
+    {{ event.date | date("MMMM dd, yyyy") }}
+
+    {% if event.data.image %}
+    <img
+      src="{{ event.data.image }}"
+      alt="{{ event.data.title }}"
+      style="max-width: 300px"
+    />
+    {% endif %}
+
+    <div>{{ event.templateContent | safe }}</div>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,33 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "events"
+    label: "Events"
+    folder: "src/events"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Image", name: "image", widget: "image", required: false }
+      - { label: "Link", name: "link", widget: "string", required: false }
+      - label: "Address"
+        name: "address"
+        widget: "address"
+        required: false
+  - name: "homepage"
+    label: "Homepage"
+    files:
+      - file: "src/settings/homepage.yml"
+        label: "Homepage Content"
+        name: "homepage"
+        fields:
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Subtext", name: "subtext", widget: "text" }
+          - { label: "Banner Image", name: "banner", widget: "image" }
